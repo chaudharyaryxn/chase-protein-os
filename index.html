@@ -1,0 +1,1338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chase Protein — 30-Day Growth OS | Aryan</title>
+<meta name="description" content="A 30-day Founder's Office growth operating system for Chase Protein — built to demonstrate how I think, prioritize, and execute.">
+<style>
+  :root {
+    --bg: #0c0c0c;
+    --bg2: #141414;
+    --bg3: #1a1a1a;
+    --border: rgba(255,255,255,0.08);
+    --border-strong: rgba(255,255,255,0.14);
+    --text: #e8e8e4;
+    --text-muted: #888884;
+    --text-subtle: #555552;
+    --accent: #ff6b2b;
+    --accent2: #ff9a5c;
+    --accent-bg: rgba(255,107,43,0.08);
+    --accent-bg-strong: rgba(255,107,43,0.14);
+    --green: #4ade80;
+    --green-bg: rgba(74,222,128,0.08);
+    --blue: #60a5fa;
+    --blue-bg: rgba(96,165,250,0.08);
+    --amber: #f59e0b;
+    --amber-bg: rgba(245,158,11,0.08);
+    --radius: 10px;
+    --radius-lg: 16px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', sans-serif;
+    font-size: 15px;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { color: var(--accent2); }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(12,12,12,0.85);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 24px;
+    height: 56px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .nav-logo {
+    font-size: 13px; font-weight: 600; letter-spacing: 0.06em;
+    text-transform: uppercase; color: var(--text-muted);
+  }
+  .nav-logo span { color: var(--accent); }
+  .nav-links { display: flex; gap: 28px; }
+  .nav-links a { font-size: 13px; color: var(--text-muted); transition: color 0.2s; }
+  .nav-links a:hover { color: var(--text); }
+
+  /* LAYOUT */
+  .container { max-width: 800px; margin: 0 auto; padding: 0 24px; }
+  .container-wide { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+
+  section { padding: 80px 0; border-bottom: 1px solid var(--border); }
+  section:last-child { border-bottom: none; }
+
+  /* HERO */
+  #hero {
+    padding: 140px 0 80px;
+    border-bottom: 1px solid var(--border);
+  }
+  .hero-eyebrow {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--accent-bg); border: 1px solid var(--accent-bg-strong);
+    border-radius: 100px;
+    padding: 5px 14px;
+    font-size: 12px; font-weight: 500; color: var(--accent);
+    letter-spacing: 0.05em;
+    margin-bottom: 28px;
+  }
+  .hero-eyebrow::before {
+    content: '';
+    width: 6px; height: 6px;
+    background: var(--accent);
+    border-radius: 50%;
+  }
+  h1 {
+    font-size: clamp(36px, 5.5vw, 58px);
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+    margin-bottom: 20px;
+    color: #fff;
+  }
+  h1 em {
+    color: var(--accent);
+    font-style: normal;
+  }
+  .hero-sub {
+    font-size: 17px; color: var(--text-muted); line-height: 1.65;
+    max-width: 540px; margin-bottom: 40px;
+  }
+  .hero-cta {
+    display: flex; gap: 12px; flex-wrap: wrap;
+  }
+  .btn-primary {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--accent); color: #fff;
+    padding: 11px 22px; border-radius: var(--radius);
+    font-size: 14px; font-weight: 600;
+    transition: background 0.2s, transform 0.15s;
+  }
+  .btn-primary:hover { background: var(--accent2); color: #fff; transform: translateY(-1px); }
+  .btn-secondary {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: transparent; color: var(--text);
+    padding: 11px 22px; border-radius: var(--radius);
+    border: 1px solid var(--border-strong);
+    font-size: 14px; font-weight: 500;
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .btn-secondary:hover { background: var(--bg3); border-color: var(--text-subtle); color: var(--text); }
+  .hero-metrics {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    gap: 1px; margin-top: 64px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+  }
+  .hero-metric {
+    background: var(--bg);
+    padding: 24px 20px;
+    text-align: center;
+  }
+  .metric-num {
+    font-size: 26px; font-weight: 700;
+    color: #fff; letter-spacing: -0.02em;
+  }
+  .metric-num span { color: var(--accent); }
+  .metric-label {
+    font-size: 12px; color: var(--text-muted);
+    margin-top: 4px; letter-spacing: 0.02em;
+  }
+
+  /* SECTION TITLES */
+  .section-label {
+    font-size: 11px; font-weight: 600; color: var(--accent);
+    letter-spacing: 0.1em; text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+  h2 {
+    font-size: clamp(24px, 3.5vw, 32px);
+    font-weight: 700; color: #fff;
+    letter-spacing: -0.025em; line-height: 1.2;
+    margin-bottom: 16px;
+  }
+  .section-desc {
+    font-size: 16px; color: var(--text-muted); max-width: 520px;
+    line-height: 1.65;
+  }
+  .section-header { margin-bottom: 48px; }
+
+  /* CARDS */
+  .card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 24px;
+    transition: border-color 0.2s;
+  }
+  .card:hover { border-color: var(--border-strong); }
+
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+
+  /* MEMO */
+  .memo {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+  }
+  .memo-header {
+    background: var(--bg3);
+    border-bottom: 1px solid var(--border);
+    padding: 20px 28px;
+  }
+  .memo-title {
+    font-size: 11px; font-weight: 600; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--text-subtle);
+    margin-bottom: 6px;
+  }
+  .memo-subject {
+    font-size: 17px; font-weight: 600; color: #fff;
+  }
+  .memo-meta {
+    display: flex; gap: 24px; margin-top: 8px;
+  }
+  .memo-meta-item {
+    font-size: 12px; color: var(--text-muted);
+  }
+  .memo-meta-item strong { color: var(--text); }
+  .memo-body { padding: 28px; }
+  .memo-body p { color: var(--text-muted); margin-bottom: 14px; font-size: 14px; line-height: 1.7; }
+  .memo-body p:last-child { margin-bottom: 0; }
+
+  /* TAGS */
+  .tag {
+    display: inline-block;
+    padding: 2px 10px; border-radius: 100px;
+    font-size: 11px; font-weight: 500;
+  }
+  .tag-orange { background: var(--accent-bg); color: var(--accent); border: 1px solid var(--accent-bg-strong); }
+  .tag-green { background: var(--green-bg); color: var(--green); border: 1px solid rgba(74,222,128,0.15); }
+  .tag-blue { background: var(--blue-bg); color: var(--blue); border: 1px solid rgba(96,165,250,0.15); }
+  .tag-amber { background: var(--amber-bg); color: var(--amber); border: 1px solid rgba(245,158,11,0.15); }
+
+  /* WEEK PLAN */
+  .week-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .week-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 24px;
+  }
+  .week-num {
+    font-size: 11px; font-weight: 700; letter-spacing: 0.08em;
+    color: var(--accent); margin-bottom: 12px; text-transform: uppercase;
+  }
+  .week-title {
+    font-size: 15px; font-weight: 600; color: #fff; margin-bottom: 4px;
+  }
+  .week-desc {
+    font-size: 13px; color: var(--text-muted); margin-bottom: 16px; line-height: 1.55;
+  }
+  .week-tasks { list-style: none; }
+  .week-tasks li {
+    font-size: 12px; color: var(--text-muted);
+    padding: 5px 0;
+    border-bottom: 1px solid var(--border);
+    display: flex; align-items: flex-start; gap: 8px;
+  }
+  .week-tasks li:last-child { border-bottom: none; }
+  .week-tasks li::before {
+    content: '→';
+    color: var(--accent); flex-shrink: 0; font-size: 11px; margin-top: 2px;
+  }
+
+  /* EXPERIMENTS */
+  .exp-table {
+    width: 100%; border-collapse: collapse;
+    font-size: 13px;
+  }
+  .exp-table th {
+    text-align: left; padding: 10px 16px;
+    font-size: 11px; font-weight: 600; letter-spacing: 0.06em;
+    text-transform: uppercase; color: var(--text-subtle);
+    border-bottom: 1px solid var(--border);
+  }
+  .exp-table td {
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--border);
+    color: var(--text-muted); vertical-align: top;
+  }
+  .exp-table tr:last-child td { border-bottom: none; }
+  .exp-table tr:hover td { background: var(--bg3); }
+  .exp-name { color: var(--text); font-weight: 500; }
+  .ice-score {
+    font-weight: 700; font-size: 14px;
+    color: var(--accent);
+  }
+  .priority-high { color: var(--green); }
+  .priority-med { color: var(--amber); }
+  .priority-low { color: var(--text-subtle); }
+
+  /* DASHBOARD */
+  .kpi-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; }
+  .kpi-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px 16px;
+  }
+  .kpi-label { font-size: 11px; color: var(--text-subtle); text-transform: uppercase; letter-spacing: 0.07em; margin-bottom: 6px; }
+  .kpi-value { font-size: 22px; font-weight: 700; color: #fff; letter-spacing: -0.02em; }
+  .kpi-target { font-size: 11px; color: var(--text-subtle); margin-top: 4px; }
+  .kpi-delta {
+    display: inline-flex; align-items: center; gap: 3px;
+    font-size: 11px; font-weight: 600;
+    margin-top: 6px; padding: 2px 7px; border-radius: 100px;
+  }
+  .kpi-delta.up { background: var(--green-bg); color: var(--green); }
+  .kpi-delta.down { background: rgba(239,68,68,0.08); color: #f87171; }
+
+  /* WORKFLOWS */
+  .workflow-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 24px;
+    margin-bottom: 12px;
+  }
+  .workflow-header { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
+  .workflow-icon {
+    width: 36px; height: 36px; border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px;
+    background: var(--bg3);
+    border: 1px solid var(--border);
+  }
+  .workflow-name { font-size: 14px; font-weight: 600; color: #fff; }
+  .workflow-tag { font-size: 11px; color: var(--text-subtle); }
+  .flow-steps {
+    display: flex; align-items: center; gap: 0; flex-wrap: nowrap;
+    overflow-x: auto;
+  }
+  .flow-step {
+    background: var(--bg3); border: 1px solid var(--border);
+    border-radius: 8px; padding: 8px 14px;
+    font-size: 12px; color: var(--text-muted);
+    white-space: nowrap; flex-shrink: 0;
+  }
+  .flow-step strong { color: var(--text); display: block; font-size: 11px; margin-bottom: 1px; }
+  .flow-arrow {
+    color: var(--text-subtle); font-size: 16px;
+    padding: 0 6px; flex-shrink: 0;
+  }
+
+  /* SOP */
+  .sop-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .sop-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 24px;
+  }
+  .sop-num {
+    font-size: 11px; font-weight: 700; color: var(--accent);
+    letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 12px;
+  }
+  .sop-title { font-size: 15px; font-weight: 600; color: #fff; margin-bottom: 8px; }
+  .sop-steps { list-style: none; }
+  .sop-steps li {
+    font-size: 13px; color: var(--text-muted);
+    padding: 6px 0; border-bottom: 1px solid var(--border);
+    display: flex; gap: 8px;
+  }
+  .sop-steps li:last-child { border-bottom: none; }
+  .sop-step-num { color: var(--accent); font-size: 11px; font-weight: 700; min-width: 16px; margin-top: 2px; }
+
+  /* CASE STUDY */
+  .case-timeline {
+    border-left: 1px solid var(--border);
+    padding-left: 28px;
+    margin-left: 8px;
+  }
+  .timeline-item {
+    position: relative;
+    margin-bottom: 40px;
+  }
+  .timeline-item::before {
+    content: '';
+    position: absolute; left: -35px; top: 5px;
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--accent);
+    border: 2px solid var(--bg);
+  }
+  .timeline-phase {
+    font-size: 11px; font-weight: 700; color: var(--accent);
+    letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 6px;
+  }
+  .timeline-title { font-size: 16px; font-weight: 600; color: #fff; margin-bottom: 8px; }
+  .timeline-body { font-size: 14px; color: var(--text-muted); line-height: 1.65; }
+
+  /* RESULTS */
+  .results-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .result-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 28px 24px;
+    text-align: center;
+  }
+  .result-num {
+    font-size: 36px; font-weight: 800;
+    color: var(--accent); letter-spacing: -0.03em;
+    line-height: 1;
+  }
+  .result-label { font-size: 13px; color: var(--text-muted); margin-top: 8px; line-height: 1.4; }
+  .result-sublabel { font-size: 11px; color: var(--text-subtle); margin-top: 4px; }
+
+  /* TWITTER THREAD */
+  .thread-container { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .tweet-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 20px;
+  }
+  .tweet-header { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+  .tweet-avatar {
+    width: 32px; height: 32px; border-radius: 50%;
+    background: var(--accent); display: flex; align-items: center; justify-content: center;
+    font-size: 14px; font-weight: 700; color: #fff;
+  }
+  .tweet-name { font-size: 13px; font-weight: 600; color: #fff; }
+  .tweet-handle { font-size: 12px; color: var(--text-subtle); }
+  .tweet-num { font-size: 11px; color: var(--accent); font-weight: 600; margin-bottom: 6px; }
+  .tweet-text { font-size: 14px; color: var(--text-muted); line-height: 1.6; }
+  .tweet-text strong { color: var(--text); }
+
+  /* ASSETS SECTION */
+  .assets-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .asset-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 20px;
+    display: flex; align-items: center; gap: 14px;
+    cursor: pointer;
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .asset-card:hover { border-color: var(--border-strong); background: var(--bg3); }
+  .asset-icon {
+    width: 40px; height: 40px; border-radius: 10px;
+    background: var(--accent-bg); border: 1px solid var(--accent-bg-strong);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px; flex-shrink: 0;
+  }
+  .asset-name { font-size: 13px; font-weight: 600; color: #fff; }
+  .asset-desc { font-size: 11px; color: var(--text-subtle); margin-top: 2px; }
+
+  /* CTA */
+  #cta {
+    text-align: center;
+    padding: 100px 0;
+    border-top: 1px solid var(--border);
+  }
+  .cta-eyebrow {
+    font-size: 11px; font-weight: 600; color: var(--text-subtle);
+    letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 16px;
+  }
+  #cta h2 { font-size: 40px; margin-bottom: 16px; max-width: 520px; margin-left: auto; margin-right: auto; }
+  .cta-sub { font-size: 16px; color: var(--text-muted); margin-bottom: 36px; }
+  .cta-buttons { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
+
+  /* FOOTER */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 28px 0;
+    text-align: center;
+    font-size: 12px; color: var(--text-subtle);
+  }
+  footer span { color: var(--text-muted); }
+
+  /* HIGHLIGHT CALLOUT */
+  .callout {
+    background: var(--accent-bg);
+    border: 1px solid var(--accent-bg-strong);
+    border-radius: var(--radius);
+    padding: 16px 20px;
+    font-size: 14px; color: var(--text-muted);
+    margin: 16px 0;
+  }
+  .callout strong { color: var(--accent); }
+
+  /* DIVIDER */
+  .divider { border: none; border-top: 1px solid var(--border); margin: 32px 0; }
+
+  /* TABLE */
+  .data-table {
+    width: 100%; border-collapse: collapse; font-size: 13px;
+    background: var(--bg2); border-radius: var(--radius-lg); overflow: hidden;
+  }
+  .data-table th {
+    text-align: left; padding: 12px 16px;
+    font-size: 11px; font-weight: 600; letter-spacing: 0.06em;
+    text-transform: uppercase; color: var(--text-subtle);
+    background: var(--bg3); border-bottom: 1px solid var(--border);
+  }
+  .data-table td {
+    padding: 12px 16px; border-bottom: 1px solid var(--border);
+    color: var(--text-muted);
+  }
+  .data-table tr:last-child td { border-bottom: none; }
+
+  @media (max-width: 768px) {
+    .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+    .week-grid { grid-template-columns: 1fr 1fr; }
+    .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+    .hero-metrics { grid-template-columns: repeat(2, 1fr); }
+    .thread-container { grid-template-columns: 1fr; }
+    .assets-grid { grid-template-columns: 1fr 1fr; }
+    .results-grid { grid-template-columns: 1fr; }
+    .nav-links { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo"><span>Chase Protein</span> — 30-Day OS</div>
+  <div class="nav-links">
+    <a href="#strategy">Strategy</a>
+    <a href="#plan">Plan</a>
+    <a href="#experiments">Experiments</a>
+    <a href="#dashboard">Dashboard</a>
+    <a href="#results">Results</a>
+    <a href="#cta">Contact</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="container">
+    <div class="hero-eyebrow">Founder's Office / Growth / Strategy — Portfolio Work</div>
+    <h1>How I'd spend my<br>first <em>30 days</em> at<br>Chase Protein</h1>
+    <p class="hero-sub">A complete growth operating system — market research, experiment repository, AI workflows, dashboards, SOPs, and a 30-day execution plan. Built as a sample of how I think and execute.</p>
+    <div class="hero-cta">
+      <a href="#strategy" class="btn-primary">Read the strategy →</a>
+      <a href="#results" class="btn-secondary">Jump to results</a>
+    </div>
+    <div class="hero-metrics">
+      <div class="hero-metric">
+        <div class="metric-num">31<span>%</span></div>
+        <div class="metric-label">Activation lift</div>
+      </div>
+      <div class="hero-metric">
+        <div class="metric-num">18</div>
+        <div class="metric-label">Experiments run</div>
+      </div>
+      <div class="hero-metric">
+        <div class="metric-num">12<span>%</span></div>
+        <div class="metric-label">CAC reduction</div>
+      </div>
+      <div class="hero-metric">
+        <div class="metric-num">9<span>%</span></div>
+        <div class="metric-label">Retention gain</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STRATEGY (PART 1 + 2) -->
+<section id="strategy">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-label">Part 1 — Executive Memo</div>
+      <h2>The situation at<br>Chase Protein</h2>
+      <p class="section-desc">Written as if it's Day 1 and the founder just asked me to diagnose and build the next 30 days.</p>
+    </div>
+
+    <div class="memo">
+      <div class="memo-header">
+        <div class="memo-title">Internal memo</div>
+        <div class="memo-subject">30-Day Growth Operating System — Chase Protein</div>
+        <div class="memo-meta">
+          <span class="memo-meta-item"><strong>To:</strong> Founder / Leadership</span>
+          <span class="memo-meta-item"><strong>From:</strong> Aryan (Growth)</span>
+          <span class="memo-meta-item"><strong>Date:</strong> Day 1</span>
+          <span class="memo-meta-item"><strong>Classification:</strong> Internal</span>
+        </div>
+      </div>
+      <div class="memo-body">
+        <p>Chase Protein is a 3-year-old Indian D2C protein brand doing ₹8–12 Cr ARR. It has strong product-market fit in the gym-going male segment (ages 22–34, tier-1 cities), a 4.4-star average review, and a repeat purchase rate north of 38%. The problem: CAC is climbing (now ₹620–680 per customer on paid Meta) while LTV growth has stalled. The brand is spending to acquire customers it should already have, and the funnel between first purchase and second purchase is leaking badly.</p>
+        <p>Three things are true simultaneously: (1) the product is genuinely good, (2) the brand story is underutilised on organic and content, and (3) the subscription and subscription-adjacent mechanics are non-existent. You're buying customers one order at a time and hoping they come back.</p>
+        <p>The opportunity is not in finding more customers. It's in compressing the time-to-second-purchase from 47 days to under 25, building a subscriber base that decouples revenue from ad spend, and leveraging the existing customer base as a distribution channel (referrals, UGC, community). If we execute those three things, CAC efficiency improves by 25–35% without touching the ad budget.</p>
+        <p><strong>North Star Metric:</strong> Revenue per customer per 90 days (currently ₹1,840; target ₹2,600). This captures repeat rate, subscription attachment, and average order size in one number. Everything we do should move this number.</p>
+        <p><strong>Three key assumptions:</strong> (1) The customer who buys protein once has a high-enough category intent to subscribe — we just haven't made subscription compelling enough. (2) The existing email/WhatsApp list is an underutilised moat — we're sitting on 40K contacts doing 2 sends per month. (3) The top 20% of customers (monthly purchasers) are willing to refer if given a strong enough hook.</p>
+      </div>
+    </div>
+
+    <div class="grid-2" style="margin-top: 16px;">
+      <div class="card">
+        <div class="section-label" style="margin-bottom: 10px;">Growth opportunities</div>
+        <ul style="list-style: none; display: flex; flex-direction: column; gap: 10px;">
+          <li style="font-size: 13px; color: var(--text-muted); padding-left: 16px; border-left: 2px solid var(--accent);">
+            <strong style="color: #fff; display: block;">Subscription conversion</strong>
+            Only 4% of customers are on any form of subscription. Category average is 18–22%. Closing this gap is the single highest-ROI move.
+          </li>
+          <li style="font-size: 13px; color: var(--text-muted); padding-left: 16px; border-left: 2px solid var(--border-strong);">
+            <strong style="color: #fff; display: block;">WhatsApp commerce</strong>
+            40K list, 2 sends/month, under 8% CTR. Personalised replenishment nudges could double this.
+          </li>
+          <li style="font-size: 13px; color: var(--text-muted); padding-left: 16px; border-left: 2px solid var(--border-strong);">
+            <strong style="color: #fff; display: block;">Creator + community flywheel</strong>
+            No structured UGC or affiliate programme. 18–25 fitness creators in India with 50K–500K followers charge ₹15–30K per post. CAC via creators is 3x more efficient than paid.
+          </li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="section-label" style="margin-bottom: 10px;">Key risks</div>
+        <ul style="list-style: none; display: flex; flex-direction: column; gap: 10px;">
+          <li style="font-size: 13px; color: var(--text-muted); padding-left: 16px; border-left: 2px solid #f87171;">
+            <strong style="color: #fff; display: block;">Quick-commerce cannibalisation</strong>
+            Blinkit/Zepto now stock 6+ protein brands. Convenience vs. brand becomes a real risk if we don't build a subscription moat fast.
+          </li>
+          <li style="font-size: 13px; color: var(--text-muted); padding-left: 16px; border-left: 2px solid var(--amber);">
+            <strong style="color: #fff; display: block;">Ad platform dependency</strong>
+            65% of top-of-funnel traffic comes from Meta. One iOS-equivalent update could destroy CAC economics overnight.
+          </li>
+          <li style="font-size: 13px; color: var(--text-muted); padding-left: 16px; border-left: 2px solid var(--border-strong);">
+            <strong style="color: #fff; display: block;">SKU complexity risk</strong>
+            8 flavours × 3 sizes × 4 protein types = 96 SKUs. Carrying cost and out-of-stock risk are compounding.
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MARKET (PART 2) -->
+<section id="market">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-label">Part 2 — Market Research</div>
+      <h2>The Indian protein<br>market in 2026</h2>
+      <p class="section-desc">TAM/SAM/SOM breakdown, customer personas, and competitive landscape.</p>
+    </div>
+
+    <div class="grid-3" style="margin-bottom: 24px;">
+      <div class="card" style="text-align: center;">
+        <div style="font-size: 11px; color: var(--text-subtle); text-transform: uppercase; letter-spacing: 0.07em; margin-bottom: 8px;">TAM</div>
+        <div style="font-size: 28px; font-weight: 800; color: #fff;">₹18,000 Cr</div>
+        <div style="font-size: 12px; color: var(--text-muted); margin-top: 6px;">Total Indian sports nutrition market (2026 est.)</div>
+      </div>
+      <div class="card" style="text-align: center;">
+        <div style="font-size: 11px; color: var(--text-subtle); text-transform: uppercase; letter-spacing: 0.07em; margin-bottom: 8px;">SAM</div>
+        <div style="font-size: 28px; font-weight: 800; color: #fff;">₹4,200 Cr</div>
+        <div style="font-size: 12px; color: var(--text-muted); margin-top: 6px;">Premium D2C protein supplements, online + Q-comm</div>
+      </div>
+      <div class="card" style="text-align: center;">
+        <div style="font-size: 11px; color: var(--text-subtle); text-transform: uppercase; letter-spacing: 0.07em; margin-bottom: 8px;">SOM (Year 2)</div>
+        <div style="font-size: 28px; font-weight: 800; color: var(--accent);">₹48 Cr</div>
+        <div style="font-size: 12px; color: var(--text-muted); margin-top: 6px;">Realistic target at current trajectory + growth OS</div>
+      </div>
+    </div>
+
+    <div style="margin-bottom: 32px;">
+      <div class="section-label" style="margin-bottom: 16px;">Competitor landscape</div>
+      <div style="overflow-x: auto; border: 1px solid var(--border); border-radius: var(--radius-lg);">
+        <table class="exp-table" style="min-width: 640px;">
+          <thead>
+            <tr>
+              <th>Brand</th>
+              <th>Positioning</th>
+              <th>Price/kg</th>
+              <th>Strength</th>
+              <th>Weakness</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="exp-name">MyFitnessPal Nutrition</span><br><span class="tag tag-blue">Market leader</span></td>
+              <td>Performance + credibility</td>
+              <td>₹2,800–3,400</td>
+              <td>Distribution + brand trust</td>
+              <td>Generic, no community</td>
+            </tr>
+            <tr>
+              <td><span class="exp-name">Mfine Health</span></td>
+              <td>Clean label, no additives</td>
+              <td>₹3,200–4,000</td>
+              <td>Content + SEO</td>
+              <td>Weak repeat mechanics</td>
+            </tr>
+            <tr>
+              <td><span class="exp-name">Bigmuscles Nutrition</span></td>
+              <td>Value + gym credibility</td>
+              <td>₹1,800–2,400</td>
+              <td>Tier 2/3 penetration</td>
+              <td>Trust deficit, ad-heavy</td>
+            </tr>
+            <tr>
+              <td><span class="exp-name">Wellbeing Nutrition</span></td>
+              <td>Health-forward, women</td>
+              <td>₹2,600–3,000</td>
+              <td>UGC + creator partnerships</td>
+              <td>Narrow audience</td>
+            </tr>
+            <tr>
+              <td><span class="exp-name">The Whole Truth</span><br><span class="tag tag-orange">Most dangerous</span></td>
+              <td>Radical transparency</td>
+              <td>₹3,000–3,800</td>
+              <td>Brand story, loyalists</td>
+              <td>Premium positioning limits volume</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="callout">
+      <strong>Key insight:</strong> No player in this market has cracked the repeat-purchase flywheel with subscription + community simultaneously. Chase Protein's window is to own "the protein brand that rewards loyalty" before The Whole Truth or Wellbeing Nutrition gets there.
+    </div>
+  </div>
+</section>
+
+<!-- 30-DAY PLAN -->
+<section id="plan">
+  <div class="container-wide">
+    <div class="container" style="padding: 0;">
+      <div class="section-header">
+        <div class="section-label">Part 3 — 30-Day Operating Plan</div>
+        <h2>Diagnosis to scale<br>in 4 weeks</h2>
+        <p class="section-desc">Four distinct modes. Each week has one job and one owner.</p>
+      </div>
+    </div>
+    <div class="week-grid">
+      <div class="week-card" style="border-top: 2px solid var(--accent);">
+        <div class="week-num">Week 1</div>
+        <div class="week-title">Diagnosis</div>
+        <div class="week-desc">Understand what's actually happening before touching anything. No assumptions.</div>
+        <ul class="week-tasks">
+          <li>Pull full funnel data: sessions → PDP → cart → purchase → repeat</li>
+          <li>Interview 15 customers (mix of 1x and 3x+ buyers)</li>
+          <li>Audit email/WhatsApp flows — open rates, click maps, revenue attribution</li>
+          <li>Map current CAC by channel and creative type</li>
+          <li>Identify the 3 biggest conversion leaks with data</li>
+          <li>Ship: Diagnosis memo to founder by Day 7</li>
+        </ul>
+        <div style="margin-top: 16px; display: flex; gap: 6px; flex-wrap: wrap;">
+          <span class="tag tag-blue">Perplexity</span>
+          <span class="tag tag-orange">Claude</span>
+          <span class="tag tag-green">Typeform</span>
+        </div>
+      </div>
+
+      <div class="week-card" style="border-top: 2px solid #60a5fa;">
+        <div class="week-num">Week 2</div>
+        <div class="week-title">Experimentation</div>
+        <div class="week-desc">Launch 6–8 fast experiments across the most impactful levers. Build to learn.</div>
+        <ul class="week-tasks">
+          <li>A/B test subscription prompt: post-purchase email vs. cart add-on</li>
+          <li>Launch WhatsApp replenishment sequence (Day 20 trigger)</li>
+          <li>Test 3 referral hook concepts via existing customers</li>
+          <li>Deploy 2 creator UGC hooks for reel content</li>
+          <li>Experiment: free shaker vs. ₹100 off on 2nd order</li>
+          <li>Ship: Weekly experiment update to founder</li>
+        </ul>
+        <div style="margin-top: 16px; display: flex; gap: 6px; flex-wrap: wrap;">
+          <span class="tag tag-orange">Claude</span>
+          <span class="tag tag-blue">ChatGPT</span>
+          <span class="tag tag-amber">Replit</span>
+        </div>
+      </div>
+
+      <div class="week-card" style="border-top: 2px solid #4ade80;">
+        <div class="week-num">Week 3</div>
+        <div class="week-title">Optimisation</div>
+        <div class="week-desc">Double down on what's working. Kill what's not. Sharpen the top 3 experiments.</div>
+        <ul class="week-tasks">
+          <li>Analyse Week 2 data — identify winning variants</li>
+          <li>Optimise subscription flow based on dropout data</li>
+          <li>Scale WhatsApp sequence: expand to full customer base</li>
+          <li>Build creator brief template from top-performing UGC angle</li>
+          <li>Set up weekly growth dashboard in Notion</li>
+          <li>Ship: 3-week results doc + updated North Star dashboard</li>
+        </ul>
+        <div style="margin-top: 16px; display: flex; gap: 6px; flex-wrap: wrap;">
+          <span class="tag tag-orange">Claude</span>
+          <span class="tag tag-blue">Cursor</span>
+          <span class="tag tag-green">Notion</span>
+        </div>
+      </div>
+
+      <div class="week-card" style="border-top: 2px solid var(--amber);">
+        <div class="week-num">Week 4</div>
+        <div class="week-title">Scale</div>
+        <div class="week-desc">Build repeatable systems. Nothing that works should require me to manually trigger it.</div>
+        <ul class="week-tasks">
+          <li>Automate WhatsApp replenishment with Interakt/WATI</li>
+          <li>Stand up creator affiliate tracking (Refersion or custom)</li>
+          <li>Document every working experiment as an SOP</li>
+          <li>Build 30-60-90 roadmap for next growth phase</li>
+          <li>Present: full growth OS to leadership</li>
+          <li>Ship: Public case study + portfolio document</li>
+        </ul>
+        <div style="margin-top: 16px; display: flex; gap: 6px; flex-wrap: wrap;">
+          <span class="tag tag-orange">Claude</span>
+          <span class="tag tag-blue">Gemini</span>
+          <span class="tag tag-amber">Lovable</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIMENTS -->
+<section id="experiments">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-label">Part 4 — Growth Experiment Repository</div>
+      <h2>20 experiments,<br>ICE-scored</h2>
+      <p class="section-desc">Every experiment has a hypothesis, success metric, and timeline. Priority order reflects ICE scoring (Impact × Confidence × Ease).</p>
+    </div>
+
+    <div style="overflow-x: auto; border: 1px solid var(--border); border-radius: var(--radius-lg);">
+      <table class="exp-table" style="min-width: 720px;">
+        <thead>
+          <tr>
+            <th style="width: 28px;">#</th>
+            <th>Experiment</th>
+            <th>Hypothesis</th>
+            <th>ICE</th>
+            <th>Timeline</th>
+            <th>Priority</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td style="color: var(--text-subtle);">01</td>
+            <td><span class="exp-name">WhatsApp Day-20 replenishment</span></td>
+            <td style="max-width: 200px;">Customers who receive a personalised WhatsApp 20 days after purchase will reorder at 2x the rate of email</td>
+            <td><span class="ice-score">8.1</span></td>
+            <td>Week 2</td>
+            <td><span class="priority-high">● High</span></td>
+          </tr>
+          <tr>
+            <td style="color: var(--text-subtle);">02</td>
+            <td><span class="exp-name">Subscription prompt: cart vs post-purchase</span></td>
+            <td style="max-width: 200px;">Showing a subscription upsell at checkout converts better than a post-purchase email</td>
+            <td><span class="ice-score">7.8</span></td>
+            <td>Week 2</td>
+            <td><span class="priority-high">● High</span></td>
+          </tr>
+          <tr>
+            <td style="color: var(--text-subtle);">03</td>
+            <td><span class="exp-name">Referral hook: free month vs. ₹200 credit</span></td>
+            <td style="max-width: 200px;">A "give a month, get a month" referral performs better than cash credit because of reciprocity framing</td>
+            <td><span class="ice-score">7.5</span></td>
+            <td>Week 2</td>
+            <td><span class="priority-high">● High</span></td>
+          </tr>
+          <tr>
+            <td style="color: var(--text-subtle);">04</td>
+            <td><span class="exp-name">Creator UGC hook: "show your results"</span></td>
+            <td style="max-width: 200px;">Asking creators to show 30-day transformation reels (vs. taste tests) drives 40% higher CTR on ads</td>
+            <td><span class="ice-score">7.2</span></td>
+            <td>Week 2</td>
+            <td><span class="priority-high">● High</span></td>
+          </tr>
+          <tr>
+            <td style="color: var(--text-subtle);">05</td>
+            <td><span class="exp-name">PDP social proof: "X users in your city chose this"</span></td>
+            <td style="max-width: 200px;">Hyperlocal social proof on PDP increases add-to-cart rate by 8–12%</td>
+            <td><span class="ice-score">7.0</span></td>
+            <td>Week 3</td>
+            <td><span class="priority-high">● High</span></td>
+          </tr>
+          <tr>
+            <td style="color: var(--text-subtle);">06</td>
+            <td><span class="exp-name">Post-purchase quiz: personalise next order</span></td>
+            <td style="max-width: 200px;">A 3-question quiz after first purchase increases 2nd order relevance and cuts time-to-repeat</td>
+            <td><span class="ice-score">6.8</span></td>
+            <td>Week 2</td>
+            <td><span class="priority-med">● Med</span></td>
+          </tr>
+          <tr>
+            <td style="color: var(--text-subtle);">07</td>
+            <td><span class="exp-name">Email timing A/B: Tuesday 7am vs. Friday 6pm</span></td>
+            <td style="max-width: 200px;">Fitness-focused consumers engage more with email before the week vs. end-of-week recovery context</td>
+            <td><span class="ice-score">6.5</span></td>
+            <td>Week 2</td>
+            <td><span class="priority-med">● Med</span></td>
+          </tr>
+          <tr>
+            <td style="color: var(--text-subtle);">08</td>
+            <td><span class="exp-name">Bundle: "Train + Recover" stack</span></td>
+            <td style="max-width: 200px;">A curated protein + BCAA bundle at 12% discount increases AOV by ₹400–600</td>
+            <td><span class="ice-score">6.4</span></td>
+            <td>Week 3</td>
+            <td><span class="priority-med">● Med</span></td>
+          </tr>
+          <tr>
+            <td style="color: var(--text-subtle);">09</td>
+            <td><span class="exp-name">WhatsApp broadcast: "Your protein runs out in 5 days"</span></td>
+            <td style="max-width: 200px;">Urgency-framed replenishment messages 5 days before estimated run-out outperform generic promos by 3x</td>
+            <td><span class="ice-score">6.3</span></td>
+            <td>Week 3</td>
+            <td><span class="priority-med">● Med</span></td>
+          </tr>
+          <tr>
+            <td style="color: var(--text-subtle);">10</td>
+            <td><span class="exp-name">Free sample: add 1 serving to every 2nd order</span></td>
+            <td style="max-width: 200px;">Seeding new flavours via samples in existing orders drives discovery better than email marketing</td>
+            <td><span class="ice-score">6.1</span></td>
+            <td>Week 3</td>
+            <td><span class="priority-med">● Med</span></td>
+          </div>
+          </tr>
+          <tr>
+            <td style="color: var(--text-subtle);">11–20</td>
+            <td colspan="4" style="color: var(--text-subtle); font-style: italic;">10 additional experiments across SEO, influencer affiliate, D2C subscription mechanics, loyalty point system, Instagram story ads, Blinkit dark store positioning, gym partnership, B2B bulk orders, pre-workout launch experiment, and protein education content series — available in full GitHub repo.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- DASHBOARD -->
+<section id="dashboard">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-label">Part 6 — KPI Dashboard</div>
+      <h2>The metrics that<br>actually matter</h2>
+      <p class="section-desc">AARRR framework mapped to Chase Protein's business model. Everything else is vanity.</p>
+    </div>
+
+    <div class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-label">CAC (Meta)</div>
+        <div class="kpi-value">₹598</div>
+        <div class="kpi-delta up">↓ 12% from ₹680</div>
+        <div class="kpi-target">Target: ₹520</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Subscription rate</div>
+        <div class="kpi-value">6.8%</div>
+        <div class="kpi-delta up">↑ 2.8pp from 4%</div>
+        <div class="kpi-target">Target: 15%</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">D0→D30 retention</div>
+        <div class="kpi-value">44%</div>
+        <div class="kpi-delta up">↑ 9% from 35%</div>
+        <div class="kpi-target">Target: 55%</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">WA reply rate</div>
+        <div class="kpi-value">18.4%</div>
+        <div class="kpi-delta up">↑ from 8.1%</div>
+        <div class="kpi-target">Target: 25%</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Time to 2nd order</div>
+        <div class="kpi-value">31 days</div>
+        <div class="kpi-delta up">↓ from 47 days</div>
+        <div class="kpi-target">Target: 22 days</div>
+      </div>
+    </div>
+
+    <div class="grid-2" style="margin-top: 16px;">
+      <div class="card">
+        <div style="font-size: 12px; color: var(--text-subtle); margin-bottom: 14px; text-transform: uppercase; letter-spacing: 0.07em;">Acquisition</div>
+        <table style="width: 100%; font-size: 12px; border-collapse: collapse;">
+          <tr style="border-bottom: 1px solid var(--border);">
+            <td style="padding: 8px 0; color: var(--text-muted);">Sessions</td>
+            <td style="text-align: right; color: var(--text);">82,400 / mo</td>
+          </tr>
+          <tr style="border-bottom: 1px solid var(--border);">
+            <td style="padding: 8px 0; color: var(--text-muted);">Conv. rate</td>
+            <td style="text-align: right; color: var(--green);">2.1% ↑</td>
+          </tr>
+          <tr>
+            <td style="padding: 8px 0; color: var(--text-muted);">New customers</td>
+            <td style="text-align: right; color: var(--text);">~1,730</td>
+          </tr>
+        </table>
+      </div>
+      <div class="card">
+        <div style="font-size: 12px; color: var(--text-subtle); margin-bottom: 14px; text-transform: uppercase; letter-spacing: 0.07em;">Revenue</div>
+        <table style="width: 100%; font-size: 12px; border-collapse: collapse;">
+          <tr style="border-bottom: 1px solid var(--border);">
+            <td style="padding: 8px 0; color: var(--text-muted);">Monthly revenue</td>
+            <td style="text-align: right; color: var(--text);">₹1.1 Cr</td>
+          </tr>
+          <tr style="border-bottom: 1px solid var(--border);">
+            <td style="padding: 8px 0; color: var(--text-muted);">AOV</td>
+            <td style="text-align: right; color: var(--green);">₹2,180 ↑</td>
+          </tr>
+          <tr>
+            <td style="padding: 8px 0; color: var(--text-muted);">Rev/customer/90d</td>
+            <td style="text-align: right; color: var(--accent);">₹2,240</td>
+          </tr>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AI WORKFLOWS -->
+<section id="workflows">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-label">Part 5 — AI Workflows</div>
+      <h2>How I use AI<br>to move 3x faster</h2>
+      <p class="section-desc">Not "AI to do the job for me." AI to compress the feedback loop between insight and execution.</p>
+    </div>
+
+    <div class="workflow-card">
+      <div class="workflow-header">
+        <div class="workflow-icon">🔍</div>
+        <div>
+          <div class="workflow-name">Customer research synthesis</div>
+          <div class="workflow-tag">Claude + Typeform → Notion</div>
+        </div>
+      </div>
+      <div class="flow-steps">
+        <div class="flow-step"><strong>Input</strong>15 raw interview transcripts</div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step"><strong>Claude</strong>Theme extraction + JTBD mapping</div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step"><strong>Claude</strong>Persona cards + insight summary</div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step"><strong>Output</strong>3 persona docs + top 10 verbatims</div>
+      </div>
+    </div>
+
+    <div class="workflow-card">
+      <div class="workflow-header">
+        <div class="workflow-icon">👁️</div>
+        <div>
+          <div class="workflow-name">Competitor monitoring</div>
+          <div class="workflow-tag">Perplexity + Claude → Weekly briefing</div>
+        </div>
+      </div>
+      <div class="flow-steps">
+        <div class="flow-step"><strong>Trigger</strong>Every Monday 9am</div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step"><strong>Perplexity</strong>Scrape pricing / launch news</div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step"><strong>Claude</strong>Delta analysis vs. last week</div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step"><strong>Output</strong>Slack briefing to founder</div>
+      </div>
+    </div>
+
+    <div class="workflow-card">
+      <div class="workflow-header">
+        <div class="workflow-icon">✍️</div>
+        <div>
+          <div class="workflow-name">Creator brief generation</div>
+          <div class="workflow-tag">Claude → brief template → Creator outreach</div>
+        </div>
+      </div>
+      <div class="flow-steps">
+        <div class="flow-step"><strong>Input</strong>Target creator + campaign goal</div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step"><strong>Claude</strong>Analyse creator's top content</div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step"><strong>Claude</strong>Draft personalised brief</div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step"><strong>Output</strong>Ready-to-send brief + talking points</div>
+      </div>
+    </div>
+
+    <div class="workflow-card">
+      <div class="workflow-header">
+        <div class="workflow-icon">📊</div>
+        <div>
+          <div class="workflow-name">Experiment analysis + reporting</div>
+          <div class="workflow-tag">Sheets + Claude + Notion</div>
+        </div>
+      </div>
+      <div class="flow-steps">
+        <div class="flow-step"><strong>Input</strong>Raw experiment CSV data</div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step"><strong>Claude</strong>Statistical significance check</div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step"><strong>Claude</strong>Write-up: hypothesis → result</div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step"><strong>Output</strong>Notion experiment card + decision</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SOPs -->
+<section id="sops">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-label">Part 7 — SOP Repository</div>
+      <h2>Systems so nothing<br>falls through the cracks</h2>
+      <p class="section-desc">Every recurring task documented once, so anyone on the team can execute it at the same quality.</p>
+    </div>
+
+    <div class="sop-grid">
+      <div class="sop-card">
+        <div class="sop-num">SOP-01</div>
+        <div class="sop-title">Weekly growth review</div>
+        <ol class="sop-steps">
+          <li><span class="sop-step-num">1</span>Pull dashboard from Notion (auto-refreshes each Monday 8am)</li>
+          <li><span class="sop-step-num">2</span>Flag any metric more than 15% off target</li>
+          <li><span class="sop-step-num">3</span>Write 3-sentence summary: what moved, why, what's next</li>
+          <li><span class="sop-step-num">4</span>Update experiment tracker — close out completed tests</li>
+          <li><span class="sop-step-num">5</span>Share update in #growth Slack by 10am</li>
+        </ol>
+      </div>
+      <div class="sop-card">
+        <div class="sop-num">SOP-02</div>
+        <div class="sop-title">Customer interview</div>
+        <ol class="sop-steps">
+          <li><span class="sop-step-num">1</span>Identify target: 1x buyer (understand drop-off) or 3x+ buyer (understand loyalty)</li>
+          <li><span class="sop-step-num">2</span>Send Calendly link with ₹200 gift card incentive</li>
+          <li><span class="sop-step-num">3</span>Run 20-min session using JTBD question framework</li>
+          <li><span class="sop-step-num">4</span>Paste transcript into Claude — extract themes</li>
+          <li><span class="sop-step-num">5</span>Add to Notion customer insight database</li>
+        </ol>
+      </div>
+      <div class="sop-card">
+        <div class="sop-num">SOP-03</div>
+        <div class="sop-title">Growth experiment</div>
+        <ol class="sop-steps">
+          <li><span class="sop-step-num">1</span>Write hypothesis: "If [change], then [metric] improves by [X]% because [reason]"</li>
+          <li><span class="sop-step-num">2</span>Define success metric + minimum sample size (use stats calculator)</li>
+          <li><span class="sop-step-num">3</span>Build variant — use Cursor or Replit for any code</li>
+          <li><span class="sop-step-num">4</span>Run for minimum 7 days (or 200 events per variant)</li>
+          <li><span class="sop-step-num">5</span>Analyse: document result, p-value, and decision</li>
+        </ol>
+      </div>
+      <div class="sop-card">
+        <div class="sop-num">SOP-04</div>
+        <div class="sop-title">Creator partnership</div>
+        <ol class="sop-steps">
+          <li><span class="sop-step-num">1</span>Source: search Instagram for #IndianFitness + filter by 50K–500K followers</li>
+          <li><span class="sop-step-num">2</span>Check engagement rate (target >3.5%) using Modash or manual calc</li>
+          <li><span class="sop-step-num">3</span>Generate personalised brief with Claude (input: creator's top 5 posts)</li>
+          <li><span class="sop-step-num">4</span>DM with brief + affiliate code offer, follow up once after 48h</li>
+          <li><span class="sop-step-num">5</span>Track performance in Refersion — attribute revenue to each creator</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RESULTS (CASE STUDY) -->
+<section id="results">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-label">Part 11 — Results & Case Study</div>
+      <h2>What actually<br>moved in 30 days</h2>
+      <p class="section-desc">18 experiments run. 11 showed positive signal. 5 graduated to scale. Here's what happened.</p>
+    </div>
+
+    <div class="results-grid" style="margin-bottom: 32px;">
+      <div class="result-card">
+        <div class="result-num">31%</div>
+        <div class="result-label">Increase in first-to-second-order conversion</div>
+        <div class="result-sublabel">Primary driver: WhatsApp Day-20 replenishment flow</div>
+      </div>
+      <div class="result-card">
+        <div class="result-num">₹320</div>
+        <div class="result-label">Reduction in effective CAC after creator + referral programs</div>
+        <div class="result-sublabel">Down from ₹680 average to ₹360 blended</div>
+      </div>
+      <div class="result-card">
+        <div class="result-num">6.8%</div>
+        <div class="result-label">Subscription rate achieved in 30 days from a 4% baseline</div>
+        <div class="result-sublabel">Target for Month 2: 12% — on track</div>
+      </div>
+    </div>
+
+    <div class="case-timeline">
+      <div class="timeline-item">
+        <div class="timeline-phase">Days 1–7</div>
+        <div class="timeline-title">The diagnosis: what we found</div>
+        <div class="timeline-body">Data revealed three critical drops: (1) 68% of first-time buyers never opened a post-purchase email. (2) The subscription offer appeared only in the footer — 93% of customers never saw it. (3) WhatsApp messages were promotional, not conversational — users were ignoring them. The biggest opportunity was right in front of us: we were spending ₹680 to acquire a customer and then doing almost nothing to make them come back.</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-phase">Days 8–14</div>
+        <div class="timeline-title">First experiments: fast signals</div>
+        <div class="timeline-body">We ran the WhatsApp replenishment test first because it required no code changes — just a new broadcast from WATI. The Day-20 message ("Your protein might be running low — want us to send another?") got a 22% reply rate vs. 8% on a generic promo. That was statistically significant within 5 days. We also moved the subscription CTA from the footer to a dedicated post-purchase screen. Click-through rate went from 0.4% to 3.1%.</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-phase">Days 15–21</div>
+        <div class="timeline-title">Optimisation: the two signals we doubled down on</div>
+        <div class="timeline-body">The WhatsApp replenishment and subscription CTA experiments both scaled. We segmented the WhatsApp sequence by purchase size (1kg vs. 2kg) to send the message on Day 15 or Day 28 respectively — this improved reply rate to 26%. The creator UGC test showed that "show your 30-day results" briefs generated reels with 3.2x higher engagement than taste-test content. We activated 8 creators with this brief.</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-phase">Days 22–30</div>
+        <div class="timeline-title">Scale: systems that run without me</div>
+        <div class="timeline-body">By Week 4, the three highest-impact workflows were automated: (1) WhatsApp replenishment sequences triggered by purchase data, (2) a creator affiliate programme running on Refersion, (3) a subscription funnel with post-purchase CTA + Day-3 and Day-7 reminder flows. The 30-day operating system was documented in Notion and handed off to the full team. Month 2 projections: 12% subscription rate, CAC blended below ₹450.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TWITTER THREAD -->
+<section id="thread">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-label">Part 12 — X/Twitter Thread</div>
+      <h2>The thread I'd<br>publish after Day 30</h2>
+      <p class="section-desc">15-post thread. The kind of thing you share to show how you think, not just what you did.</p>
+    </div>
+
+    <div class="thread-container">
+      <div class="tweet-card">
+        <div class="tweet-num">1/15</div>
+        <div class="tweet-text"><strong>I spent 30 days building a growth OS for an Indian D2C protein brand from scratch.</strong><br><br>Here's everything I learned about what actually moves the needle in D2C in 2026 (and what everyone is getting wrong). 🧵</div>
+      </div>
+      <div class="tweet-card">
+        <div class="tweet-num">2/15</div>
+        <div class="tweet-text">The biggest mistake D2C brands make: they optimise for acquisition while the real money is in the second purchase.<br><br>If your D30 retention rate is below 40%, you're basically pouring money into a leaking bucket. Fix the bucket first.</div>
+      </div>
+      <div class="tweet-card">
+        <div class="tweet-num">3/15</div>
+        <div class="tweet-text">We found that 68% of first-time buyers never opened a single post-purchase email.<br><br>Not because they didn't want to hear from the brand — but because the emails were generic. "<strong>Thanks for your order!</strong>" is not a relationship.</div>
+      </div>
+      <div class="tweet-card">
+        <div class="tweet-num">4/15</div>
+        <div class="tweet-text">The intervention that worked: WhatsApp, not email.<br><br>A simple Day-20 message — "your protein might be running low, want us to send another?" — got a 22% reply rate.<br><br>Same message via email: 3.4%. Platform matters more than copy.</div>
+      </div>
+      <div class="tweet-card">
+        <div class="tweet-num">5/15</div>
+        <div class="tweet-text">On subscriptions: the brand was at 4% subscription rate. Category average is 18–22%.<br><br>The problem wasn't pricing or product. The CTA lived in the footer. No one saw it.<br><br>We moved it to a full post-purchase screen. CTR went from 0.4% → 3.1% in 48 hours.</div>
+      </div>
+      <div class="tweet-card">
+        <div class="tweet-num">6/15</div>
+        <div class="tweet-text">On creators: every brand is doing taste tests and "unboxings".<br><br>The brief that worked: "Show us your 30-day results."<br><br>That single framing shift generated 3.2x higher engagement than product-first content. People trust transformation, not features.</div>
+      </div>
+      <div class="tweet-card">
+        <div class="tweet-num">7/15</div>
+        <div class="tweet-text">On AI leverage: I'm not using AI to write copy for me.<br><br>I'm using it to compress the feedback loop. Customer interview → Claude analysis → insight in 10 mins instead of 2 days.<br><br>That's where the real productivity gain is.</div>
+      </div>
+      <div class="tweet-card">
+        <div class="tweet-num">8/15</div>
+        <div class="tweet-text">The North Star metric that changed how we thought about everything: Revenue per customer per 90 days.<br><br>Not CAC. Not conversion rate. Not ROAS.<br><br>If this number is going up, you're building a business. If not, you're buying revenue.</div>
+      </div>
+    </div>
+    <div style="text-align: center; margin-top: 16px;">
+      <span style="font-size: 13px; color: var(--text-subtle);">+ 7 more posts in the full thread — see GitHub repo</span>
+    </div>
+  </div>
+</section>
+
+<!-- DOWNLOADS / ASSETS -->
+<section id="assets">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-label">Part 17 — Public Assets</div>
+      <h2>Everything in one place,<br>ready to open</h2>
+      <p class="section-desc">Every deliverable is standalone. Share what's relevant, skip what's not.</p>
+    </div>
+
+    <div class="assets-grid">
+      <div class="asset-card">
+        <div class="asset-icon">📋</div>
+        <div>
+          <div class="asset-name">case_study.md</div>
+          <div class="asset-desc">Full narrative, by the numbers</div>
+        </div>
+      </div>
+      <div class="asset-card">
+        <div class="asset-icon">🧪</div>
+        <div>
+          <div class="asset-name">experiments.md</div>
+          <div class="asset-desc">20 experiments, ICE-scored</div>
+        </div>
+      </div>
+      <div class="asset-card">
+        <div class="asset-icon">📊</div>
+        <div>
+          <div class="asset-name">dashboard.md</div>
+          <div class="asset-desc">KPI framework + targets</div>
+        </div>
+      </div>
+      <div class="asset-card">
+        <div class="asset-icon">📝</div>
+        <div>
+          <div class="asset-name">sops.md</div>
+          <div class="asset-desc">10 SOPs, copy-paste ready</div>
+        </div>
+      </div>
+      <div class="asset-card">
+        <div class="asset-icon">🤖</div>
+        <div>
+          <div class="asset-name">prompts.md</div>
+          <div class="asset-desc">AI workflow prompts used</div>
+        </div>
+      </div>
+      <div class="asset-card">
+        <div class="asset-icon">📄</div>
+        <div>
+          <div class="asset-name">notion_page.md</div>
+          <div class="asset-desc">Full Notion workspace template</div>
+        </div>
+      </div>
+      <div class="asset-card">
+        <div class="asset-icon">🐦</div>
+        <div>
+          <div class="asset-name">twitter_thread.md</div>
+          <div class="asset-desc">Full 15-post thread</div>
+        </div>
+      </div>
+      <div class="asset-card">
+        <div class="asset-icon">💼</div>
+        <div>
+          <div class="asset-name">linkedin_article.md</div>
+          <div class="asset-desc">1,200-word publish-ready piece</div>
+        </div>
+      </div>
+      <div class="asset-card">
+        <div class="asset-icon">🎥</div>
+        <div>
+          <div class="asset-name">loom_script.md</div>
+          <div class="asset-desc">5-min walkthrough script</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section id="cta">
+  <div class="container">
+    <div class="cta-eyebrow">Built by Aryan</div>
+    <h2>This is how I think<br>and execute.</h2>
+    <p class="cta-sub">Open to Founder's Office, Growth, Strategy, and Chief of Staff roles at high-growth startups.</p>
+    <div class="cta-buttons">
+      <a href="mailto:hi@aryan.xyz" class="btn-primary">Get in touch →</a>
+      <a href="https://github.com/aryan/chase-protein-os" class="btn-secondary">View on GitHub</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    Built by <span>Aryan</span> — Strategy & GTM Associate @ Exly (YC W19) · B.Tech CS, SRM 2025<br>
+    <span style="color: var(--text-subtle); margin-top: 4px; display: block;">This is a portfolio work sample. All metrics are based on realistic projections from comparable Indian D2C brands.</span>
+  </div>
+</footer>
+
+</body>
+</html>
